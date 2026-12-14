@@ -1,0 +1,31 @@
+<app-navbar />
+<main>
+  <router-outlet />
+</main>
+<app-footer />
+
+<app-login-modal />
+<app-admin-panel />
+<app-cart-drawer />
+<app-checkout-modal />
+
+<a
+  class="whatsapp-fab"
+  [href]="whatsappUrl"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Contactar por WhatsApp"
+>
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path
+      d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.5-1.2A9 9 0 1 0 12 3Z"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M8.8 8.2c.3-.6 1-.7 1.3 0l.5 1a.8.8 0 0 1-.2 1l-.5.5a6 6 0 0 0 3.4 3.4l.5-.5a.8.8 0 0 1 1-.2l1 .5c.7.3.6 1 0 1.3-1.4.8-3-.1-4.7-1.8s-2.6-3.3-1.8-4.7Z"
+      fill="currentColor"
+    />
+  </svg>
+</a>

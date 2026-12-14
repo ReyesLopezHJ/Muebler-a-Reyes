@@ -1,0 +1,49 @@
+
+
+:root {
+
+  --color-carbon: #292722;
+  --color-nogal: #69452f;
+  --color-bosque: #35483b;
+  --color-marfil: #e8ddc9;
+  --color-arena: #b89b70;
+
+
+  --color-marfil-claro: color-mix(in srgb, var(--color-marfil) 45%, #fff);
+  --color-marfil-hondo: color-mix(in srgb, var(--color-marfil) 82%, var(--color-arena));
+  --color-carbon-suave: color-mix(in srgb, var(--color-carbon) 78%, var(--color-marfil));
+  --color-linea: color-mix(in srgb, var(--color-carbon) 14%, transparent);
+  --color-linea-clara: color-mix(in srgb, var(--color-marfil) 22%, transparent);
+  --color-sombra: color-mix(in srgb, var(--color-carbon) 18%, transparent);
+
+
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --text-xs: 0.72rem;
+  --text-sm: 0.85rem;
+  --text-md: 1rem;
+  --text-lg: clamp(1.15rem, 1.6vw, 1.35rem);
+  --display-sm: clamp(1.6rem, 3vw, 2.2rem);
+  --display-md: clamp(2.2rem, 4.5vw, 3.6rem);
+  --display-lg: clamp(3rem, 7vw, 5.8rem);
+  --display-xl: clamp(3.4rem, 9vw, 8rem);
+  --tracking-wide: 0.22em;
+  --tracking-tight: -0.02em;
+
+
+  --container: min(1360px, 92vw);
+  --space-section: clamp(5rem, 11vw, 9.5rem);
+  --space-gutter: clamp(1rem, 2.4vw, 2.25rem);
+  --nav-height: 5.25rem;
+
+
+  --radius-arch: 999px 999px 0 0;
+  --radius-card: 1.25rem;
+  --radius-pill: 999px;
+
+
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --transition-fast: 0.3s var(--ease-out);
+  --transition-slow: 0.9s var(--ease-soft);
+}

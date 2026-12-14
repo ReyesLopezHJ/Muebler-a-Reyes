@@ -1,0 +1,105 @@
+@if (ui.loginOpen()) {
+  <div class="overlay" (click)="close()">
+    <div
+      class="dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="login-title"
+      (click)="$event.stopPropagation()"
+    >
+      <button class="close" type="button" aria-label="Cerrar" (click)="close()">×</button>
+
+      <p class="eyebrow">Mueblería Reyes</p>
+      <h2 id="login-title">{{ headings[mode()].title }}</h2>
+      <p class="hint">{{ headings[mode()].hint }}</p>
+
+      @if (message()) {
+        <p class="notice" role="status">{{ message() }}</p>
+      }
+
+      @if (mode() === 'login') {
+        <form (submit)="submit($event, emailInput.value, passInput.value)">
+          <label>
+            <span>Email</span>
+            <input #emailInput type="email" autocomplete="email" placeholder="tu@correo.com" />
+          </label>
+
+          <label>
+            <span>Contraseña</span>
+            <input #passInput type="password" autocomplete="current-password" placeholder="••••••••" />
+          </label>
+
+          <button class="forgot" type="button" (click)="setMode('recover')">
+            ¿Olvidaste tu contraseña?
+          </button>
+
+          @if (error()) {
+            <p class="error" role="alert">{{ error() }}</p>
+          }
+
+          <button class="btn btn-solid submit" type="submit" [disabled]="loading()">
+            {{ loading() ? 'Entrando…' : 'Entrar' }}
+          </button>
+        </form>
+
+        <div class="divider"><span>o</span></div>
+
+        <button
+          class="google-btn"
+          type="button"
+          (click)="signInWithGoogle()"
+          [disabled]="!googleClientId || loading()"
+          [title]="googleClientId ? 'Continuar con Google' : 'Próximamente: falta configurar Google Sign-In'"
+        >
+          <span class="g-badge" aria-hidden="true">G</span>
+          Continuar con Google
+        </button>
+        <p class="google-note">Las cuentas nuevas se crean con Google.</p>
+      } @else if (mode() === 'recover') {
+        <form (submit)="recover($event, emailInput.value)">
+          <label>
+            <span>Email de tu cuenta</span>
+            <input #emailInput type="email" autocomplete="email" placeholder="tu@gmail.com" />
+          </label>
+
+          @if (error()) {
+            <p class="error" role="alert">{{ error() }}</p>
+          }
+
+          @if (devResetUrl(); as link) {
+            <p class="dev-hint">Correo aún no configurado; enlace de desarrollo:</p>
+            <a class="dev-link" [href]="link">Abrir enlace de recuperación →</a>
+          }
+
+          <button class="btn btn-solid submit" type="submit" [disabled]="loading()">
+            {{ loading() ? 'Enviando…' : 'Enviar enlace' }}
+          </button>
+
+          <button class="back" type="button" (click)="setMode('login')">Volver al acceso</button>
+        </form>
+      } @else {
+        <form (submit)="reset($event, passInput.value, confirmInput.value)">
+          <label>
+            <span>Nueva contraseña</span>
+            <input #passInput type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres" />
+          </label>
+
+          <label>
+            <span>Confirmar contraseña</span>
+            <input #confirmInput type="password" autocomplete="new-password" placeholder="Repítela" />
+          </label>
+
+          @if (error()) {
+            <p class="error" role="alert">{{ error() }}</p>
+          }
+
+          <button class="btn btn-solid submit" type="submit" [disabled]="loading()">
+            {{ loading() ? 'Guardando…' : 'Guardar contraseña' }}
+          </button>
+
+          <button class="back" type="button" (click)="setMode('login')">Volver al acceso</button>
+        </form>
+      }
+    </div>
+  </div>
+}

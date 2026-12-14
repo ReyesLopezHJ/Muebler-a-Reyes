@@ -1,0 +1,112 @@
+.categories {
+  padding-block: var(--space-section);
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(0.9rem, 1.8vw, 1.4rem);
+}
+
+.cat-card {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: clamp(1.1rem, 2vw, 1.5rem);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--color-marfil-claro) 35%, transparent);
+  transition:
+    background-color 0.5s var(--ease-out),
+    border-color 0.5s var(--ease-out),
+    transform 0.5s var(--ease-out);
+}
+
+.cat-card:hover {
+  background: var(--color-marfil-claro);
+  border-color: color-mix(in srgb, var(--color-arena) 65%, transparent);
+  transform: translateY(-4px);
+}
+
+.cat-card:nth-child(5) {
+  grid-column: span 12;
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.cat-index {
+  font-size: var(--text-xs);
+  letter-spacing: 0.22em;
+  color: var(--color-nogal);
+}
+
+.cat-figure {
+  display: block;
+  padding-block: 0.4rem;
+  color: var(--color-nogal);
+  transition: transform 0.7s var(--ease-soft);
+}
+
+.cat-card:hover .cat-figure {
+  transform: translateY(-5px) scale(1.03);
+}
+
+.cat-card:nth-child(5) .cat-figure {
+  width: min(14rem, 30%);
+}
+
+.cat-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  line-height: 1.1;
+}
+
+.cat-caption {
+  font-size: var(--text-sm);
+  color: var(--color-carbon-suave);
+}
+
+.cat-count {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-nogal);
+}
+
+.cat-card:nth-child(5) .cat-count {
+  margin: 0 0 0 auto;
+  padding: 0;
+}
+
+@media (max-width: 1100px) {
+  .cat-card {
+    grid-column: span 6;
+  }
+
+  .cat-card:nth-child(5) {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 640px) {
+  .cat-card {
+    grid-column: span 12;
+  }
+
+  .cat-card:nth-child(5) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cat-card:nth-child(5) .cat-figure {
+    width: min(14rem, 80%);
+  }
+
+  .cat-card:nth-child(5) .cat-count {
+    margin: 0;
+  }
+}

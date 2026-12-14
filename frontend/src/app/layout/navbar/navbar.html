@@ -1,0 +1,82 @@
+<header class="navbar" [class.is-scrolled]="scrolled()" [class.menu-open]="menuOpen()">
+  <div class="navbar-inner container">
+    <a class="brand" routerLink="/" (click)="closeMenu()">
+      @if (!logoError()) {
+        <img class="brand-logo" src="logo.png" alt="" (error)="logoError.set(true)" />
+      }
+      <span class="brand-text">
+        <span class="brand-name">Mueblería <em>Reyes</em></span>
+        <span class="brand-tag">Mobiliario &amp; ambientes</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+      @for (link of links; track link.label) {
+        <a [routerLink]="link.path" [fragment]="link.fragment">{{ link.label }}</a>
+      }
+    </nav>
+
+    <div class="nav-session">
+      <button class="cart-toggle" type="button" aria-label="Abrir carrito" (click)="openCart()">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M6 8h12l-1.2 12H7.2L6 8Z" />
+          <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+        </svg>
+        @if (cart.count() > 0) {
+          <span class="cart-badge">{{ cart.count() }}</span>
+        }
+      </button>
+
+      @if (auth.isLoggedIn()) {
+        @if (auth.isAdmin()) {
+          <button class="nav-cta" type="button" (click)="openAdmin()">Panel</button>
+        }
+        <span class="session-name">{{ auth.user()?.full_name?.split(' ')?.[0] }}</span>
+        <button class="nav-access" type="button" (click)="logout()">Salir</button>
+      } @else {
+        <button class="nav-access" type="button" (click)="openLogin()">Acceso</button>
+      }
+    </div>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="mobile-menu"
+      [attr.aria-label]="menuOpen() ? 'Cerrar menú' : 'Abrir menú'"
+      (click)="toggleMenu()"
+    >
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu">
+    <nav aria-label="Navegación móvil">
+      @for (link of links; track link.label) {
+        <a [routerLink]="link.path" [fragment]="link.fragment" (click)="closeMenu()">{{ link.label }}</a>
+      }
+    </nav>
+
+    <div class="mobile-session">
+      @if (auth.isLoggedIn()) {
+        @if (auth.isAdmin()) {
+          <button type="button" (click)="openAdmin()">Panel de administración</button>
+        }
+        <button type="button" (click)="logout()">Cerrar sesión ({{ auth.user()?.full_name }})</button>
+      } @else {
+        <button type="button" (click)="openLogin()">Acceso clientes y administradores</button>
+      }
+    </div>
+
+    <p class="mobile-note">Maderas y textiles naturales · diseño atemporal</p>
+  </div>
+</header>

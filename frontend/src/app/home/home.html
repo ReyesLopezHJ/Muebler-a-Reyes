@@ -1,0 +1,6 @@
+<app-hero />
+<app-categories (selected)="selectedCategory.set($event)" />
+<app-featured [filter]="selectedCategory()" (clear)="selectedCategory.set(null)" />
+<app-collections />
+<app-story />
+<app-nursery />

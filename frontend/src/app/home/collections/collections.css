@@ -1,0 +1,119 @@
+.collections {
+  padding-block: var(--space-section);
+}
+
+.ambiente {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  padding: clamp(1.5rem, 4vw, 4rem);
+  border-radius: calc(var(--radius-card) * 1.6);
+}
+
+.ambiente + .ambiente {
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+}
+
+.ambiente--comedor {
+  background: var(--color-marfil-claro);
+}
+
+.ambiente--recamara {
+  background: var(--color-bosque);
+  color: var(--color-marfil);
+}
+
+.ambiente-figure {
+  color: var(--color-nogal);
+  max-width: 26rem;
+  width: 100%;
+  justify-self: center;
+}
+
+.ambiente--recamara .ambiente-figure {
+  color: var(--color-marfil);
+}
+
+.ambiente-index {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-arena);
+}
+
+.ambiente-copy h3 {
+  margin-top: 1rem;
+  font-size: var(--display-sm);
+}
+
+.ambiente-copy h3 em {
+  color: var(--color-nogal);
+}
+
+.ambiente--recamara .ambiente-copy h3 em {
+  color: var(--color-arena);
+}
+
+.ambiente-copy p:not(.ambiente-index) {
+  margin-top: 1rem;
+  max-width: 44ch;
+  font-size: var(--text-sm);
+  color: var(--color-carbon-suave);
+}
+
+.ambiente--recamara .ambiente-copy p:not(.ambiente-index) {
+  color: color-mix(in srgb, var(--color-marfil) 76%, transparent);
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.6rem;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 0.3rem;
+}
+
+.link-arrow span {
+  transition: transform 0.35s var(--ease-out);
+}
+
+.link-arrow:hover span {
+  transform: translateX(4px);
+}
+
+.quote {
+  margin: clamp(3rem, 7vw, 6rem) auto 0;
+  padding-block: clamp(2rem, 4vw, 3rem);
+  border-block: 1px solid var(--color-linea);
+  text-align: center;
+}
+
+.quote p {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.4vw, 2.6rem);
+  font-weight: 340;
+  line-height: 1.25;
+  max-width: 30ch;
+  margin-inline: auto;
+}
+
+.quote em {
+  color: var(--color-nogal);
+}
+
+@media (max-width: 860px) {
+  .ambiente {
+    grid-template-columns: 1fr;
+  }
+
+  .ambiente-figure {
+    max-width: 18rem;
+    order: -1;
+  }
+}

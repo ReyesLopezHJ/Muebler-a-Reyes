@@ -1,0 +1,319 @@
+@if (ui.adminOpen()) {
+  <div class="admin-overlay" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+    <div class="admin-shell">
+      <header class="admin-header">
+        <div>
+          <p class="eyebrow">Administración</p>
+          <h2 id="admin-title">Catálogo y existencias</h2>
+          <p class="session">
+            Sesión: {{ auth.user()?.full_name }} · {{ auth.user()?.email }}
+          </p>
+        </div>
+
+        <div class="admin-actions">
+          <button class="btn btn-solid" type="button" (click)="formOpen.set(!formOpen())">
+            {{ formOpen() ? 'Cerrar formulario' : 'Nuevo producto' }}
+          </button>
+          <button class="btn btn-ghost" type="button" (click)="logout()">Salir</button>
+          <button class="close" type="button" aria-label="Cerrar panel" (click)="close()">×</button>
+        </div>
+      </header>
+
+      @if (notice()) {
+        <p class="notice" role="status">{{ notice() }}</p>
+      }
+      @if (error()) {
+        <p class="error" role="alert">{{ error() }}</p>
+      }
+
+      @if (formOpen()) {
+        <form
+          class="new-product"
+          (submit)="create($event, {
+            name: nameInput.value,
+            category: categoryInput.value,
+            price: priceInput.value,
+            stock: stockInput.value,
+            discount: discountCreate.value,
+            material: materialInput.value,
+            color: colorInput.value,
+            description: descInput.value
+          })"
+        >
+          <h3>Nuevo producto</h3>
+
+          <div class="form-grid">
+            <label>
+              <span>Nombre *</span>
+              <input #nameInput required minlength="2" placeholder="Sofá 2 plazas Lino" />
+            </label>
+
+            <label>
+              <span>Categoría *</span>
+              <select #categoryInput required>
+                <option value="">Elige…</option>
+                @for (option of categoryOptions(); track option.id) {
+                  <option [value]="option.id">{{ option.label }}</option>
+                }
+              </select>
+            </label>
+
+            <label>
+              <span>Precio (USD) *</span>
+              <input #priceInput type="number" min="0" step="0.01" required />
+            </label>
+
+            <label>
+              <span>Stock inicial</span>
+              <input #stockInput type="number" min="0" value="0" />
+            </label>
+
+            <label>
+              <span>Descuento (%)</span>
+              <input #discountCreate type="number" min="0" max="89" step="1" placeholder="0" />
+            </label>
+
+            <label>
+              <span>Material</span>
+              <input #materialInput placeholder="Madera y tela" />
+            </label>
+
+            <label>
+              <span>Color</span>
+              <input #colorInput placeholder="Nogal" />
+            </label>
+          </div>
+
+          <label class="full">
+            <span>Descripción</span>
+            <textarea #descInput rows="2" placeholder="Detalles del mueble…"></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button class="btn btn-solid" type="submit">Agregar producto</button>
+          </div>
+        </form>
+      }
+
+      @if (loading()) {
+        <p class="hint">Cargando productos…</p>
+      } @else {
+        <div class="product-list">
+          @for (product of products(); track product.id) {
+            <article class="row" [class.inactive]="product.is_active !== 1">
+              <div class="row-main">
+              <div class="cell name">
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.sku }} · {{ product.category_name }}</p>
+                @if (product.variants.length) {
+                  <span class="variant-dots">
+                    @for (variant of product.variants; track variant.id) {
+                      <i
+                        [style.background]="variant.color ?? 'var(--color-marfil)'"
+                        [title]="variant.name"
+                      ></i>
+                    }
+                  </span>
+                }
+              </div>
+
+              <div class="cell price">
+                <p class="price-now">{{ product.price | usd }}</p>
+                @if (discountPercent(product); as pct) {
+                  <p class="price-old">−{{ pct }}% · <s>{{ product.compare_at_price | usd }}</s></p>
+                }
+                <div class="discount">
+                  <input
+                    type="number"
+                    min="0"
+                    max="89"
+                    step="1"
+                    placeholder="% dcto."
+                    [value]="discountPercent(product) ?? ''"
+                    [attr.aria-label]="'Descuento de ' + product.name"
+                    #discountInput
+                  />
+                  <button type="button" (click)="applyDiscount(product, discountInput.value)">
+                    Aplicar
+                  </button>
+                  @if (product.compare_at_price) {
+                    <button type="button" class="clear" (click)="clearDiscount(product)">
+                      Quitar
+                    </button>
+                  }
+                </div>
+              </div>
+
+              <div class="cell stock">
+                <button
+                  type="button"
+                  aria-label="Quitar una pieza"
+                  [disabled]="product.stock === 0 || savingId() === product.id"
+                  (click)="changeStock(product, -1)"
+                >−</button>
+                <input
+                  type="number"
+                  min="0"
+                  [value]="product.stock"
+                  [attr.aria-label]="'Existencias de ' + product.name"
+                  [disabled]="savingId() === product.id"
+                  (change)="setStock(product, $any($event.target).value)"
+                />
+                <button
+                  type="button"
+                  aria-label="Agregar una pieza"
+                  [disabled]="savingId() === product.id"
+                  (click)="changeStock(product, 1)"
+                >+</button>
+              </div>
+
+              <button
+                class="cell status"
+                type="button"
+                [class.on]="product.is_active === 1"
+                [disabled]="savingId() === product.id"
+                (click)="toggleActive(product)"
+              >
+                {{ product.is_active === 1 ? 'En catálogo' : 'Dado de baja' }}
+              </button>
+
+              <button
+                class="cell photos-toggle"
+                type="button"
+                [attr.aria-expanded]="expandedId() === product.id"
+                (click)="togglePhotos(product.id)"
+              >
+                Fotos ({{ product.images.length }})
+              </button>
+
+              <button
+                class="cell photos-toggle"
+                type="button"
+                [attr.aria-expanded]="expandedVariantsId() === product.id"
+                (click)="toggleVariants(product.id)"
+              >
+                Colores ({{ product.variants.length }})
+              </button>
+              </div>
+
+              @if (expandedId() === product.id) {
+                <div class="photos">
+                  <div class="photos-grid">
+                    @for (image of product.images; track image.id) {
+                      <figure class="photo" [class.main]="image.is_main === 1">
+                        <img
+                          [src]="image.url"
+                          [alt]="image.alt_text ?? product.name"
+                          loading="lazy"
+                          (error)="hideBrokenImage($event)"
+                        />
+                        <figcaption>
+                          <button
+                            type="button"
+                            [disabled]="image.is_main === 1"
+                            (click)="setMainImage(product.id, image.id)"
+                          >Principal</button>
+                          <button
+                            type="button"
+                            class="danger"
+                            (click)="deleteImage(product.id, image.id)"
+                          >Eliminar</button>
+                        </figcaption>
+                      </figure>
+                    } @empty {
+                      <p class="photos-empty">Sin fotos todavía.</p>
+                    }
+                  </div>
+
+                  <label class="upload">
+                    <span>Subir foto (JPEG, PNG o WebP · máx. 4 MB)</span>
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      [disabled]="uploadingId() === product.id"
+                      (change)="uploadImage(product.id, $event)"
+                    />
+                  </label>
+                  @if (uploadingId() === product.id) {
+                    <p class="upload-hint">Subiendo foto…</p>
+                  }
+                </div>
+              }
+
+              @if (expandedVariantsId() === product.id) {
+                <div class="variants">
+                  <div class="variants-list">
+                    @for (variant of product.variants; track variant.id) {
+                      <div class="variant">
+                        <i
+                          class="variant-swatch"
+                          [style.background]="variant.color ?? 'var(--color-marfil)'"
+                          aria-hidden="true"
+                        ></i>
+                        <span class="variant-name">{{ variant.name }}</span>
+                        <span class="variant-meta">
+                          {{ variant.price !== null ? (variant.price | usd) : 'Precio base' }}
+                          · {{ variant.stock }} en stock
+                        </span>
+                        <button
+                          type="button"
+                          class="variant-delete"
+                          (click)="deleteVariant(product.id, variant.id)"
+                        >Eliminar</button>
+                      </div>
+                    } @empty {
+                      <p class="variants-empty">Sin colores ni modelos todavía.</p>
+                    }
+                  </div>
+
+                  <div class="variant-form">
+                    <input
+                      #variantName
+                      type="text"
+                      placeholder="Tela beige / Modelo redondo"
+                      aria-label="Nombre de la variante"
+                    />
+                    <label class="color-field">
+                      <input
+                        #variantColor
+                        type="color"
+                        value="#b89b70"
+                        aria-label="Color de la variante"
+                      />
+                      <span>Color</span>
+                    </label>
+                    <input
+                      #variantPrice
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      placeholder="Precio (opcional)"
+                      aria-label="Precio de la variante"
+                    />
+                    <input
+                      #variantStock
+                      type="number"
+                      min="0"
+                      placeholder="Stock"
+                      aria-label="Stock de la variante"
+                    />
+                    <button
+                      class="btn btn-solid"
+                      type="button"
+                      (click)="addVariant(product.id, variantName.value, variantColor.value, variantPrice.value, variantStock.value)"
+                    >Agregar</button>
+                  </div>
+
+                  <p class="variants-hint">
+                    Ejemplos: «Tela beige» para un sofá, «Modelo redondo» para una mesa de centro.
+                    Los colores del catálogo se muestran como puntos en la tarjeta del mueble.
+                  </p>
+                </div>
+              }
+            </article>
+          }
+        </div>
+      }
+    </div>
+  </div>
+}

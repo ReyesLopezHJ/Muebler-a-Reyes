@@ -1,0 +1,141 @@
+.hero {
+  padding-top: calc(var(--nav-height) + clamp(1.5rem, 5vw, 4rem));
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  min-height: min(78vh, 54rem);
+}
+
+.hero h1 {
+  margin-top: 1.4rem;
+  font-size: var(--display-xl);
+}
+
+.hero h1 em {
+  color: var(--color-nogal);
+}
+
+.hero-lead {
+  margin-top: 1.75rem;
+  max-width: 46ch;
+  font-size: var(--text-lg);
+  color: var(--color-carbon-suave);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 2.5rem;
+}
+
+.hero-figure {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  margin: 0;
+}
+
+.hero-figure::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -2rem;
+  right: -1rem;
+  width: 62%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-arena) 22%, transparent);
+}
+
+.hero-arch {
+  width: min(26rem, 100%);
+  aspect-ratio: 420 / 520;
+  display: grid;
+  align-items: end;
+  padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1.25rem, 3.2vw, 2.4rem) 0;
+  color: var(--color-nogal);
+  background:
+    radial-gradient(120% 80% at 70% 18%, var(--color-marfil-claro), transparent 60%),
+    linear-gradient(165deg, var(--color-marfil-hondo), var(--color-marfil-claro));
+  border-radius: var(--radius-arch);
+  overflow: hidden;
+  box-shadow: 0 40px 80px -60px var(--color-sombra);
+}
+
+.hero-figure figcaption {
+  font-size: var(--text-xs);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-carbon-suave);
+}
+
+.hero-marquee {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  border-block: 1px solid var(--color-linea);
+  padding-block: 0.95rem;
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 42s linear infinite;
+}
+
+.hero-marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-set {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+  padding-right: 2.2rem;
+}
+
+.marquee-set span {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  white-space: nowrap;
+  color: var(--color-nogal);
+}
+
+.marquee-set i {
+  font-style: normal;
+  color: var(--color-arena);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .hero-figure {
+    order: -1;
+    justify-items: start;
+  }
+
+  .hero-arch {
+    width: min(20rem, 82vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}

@@ -1,0 +1,99 @@
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow" appReveal>Visualiza tu espacio 3D · próximamente</p>
+      <h1 appReveal style="--reveal-delay: 70ms">
+        Visualiza nuevas posibilidades para tu <em class="serif-italic">hogar</em>
+      </h1>
+      <p class="hero-lead" appReveal style="--reveal-delay: 140ms">
+        Realidad aumentada y visualización en 3D: fotografía tu espacio, coloca la
+        pieza y compruébala a escala real. La aplicación móvil se publicará en
+        Google Play.
+      </p>
+
+      <div class="hero-actions" appReveal style="--reveal-delay: 210ms">
+        @if (playStoreUrl) {
+          <a
+            class="btn btn-solid"
+            [href]="playStoreUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Descargar aplicación</a>
+        } @else {
+          <button
+            class="btn btn-solid"
+            type="button"
+            disabled
+            aria-disabled="true"
+            title="Muy pronto en Google Play"
+          >Descargar aplicación</button>
+        }
+        <a class="btn btn-ghost" href="#como-funciona">Conoce Visualiza tu espacio 3D</a>
+      </div>
+
+      @if (!playStoreUrl) {
+        <p class="soon" appReveal style="--reveal-delay: 260ms">Google Play · Próximamente</p>
+      }
+    </div>
+
+    <figure class="hero-figure" appReveal style="--reveal-delay: 120ms">
+      <div class="hero-arch">
+        <app-scene kind="ar" />
+      </div>
+      <figcaption>Del catálogo a tu sala, a escala real</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="steps" id="como-funciona">
+  <div class="container">
+    <header class="section-head" appReveal>
+      <p class="eyebrow">Cómo funciona</p>
+      <h2>Tres pasos, <em class="serif-italic">cero dudas</em></h2>
+    </header>
+
+    <ol class="steps-grid">
+      @for (step of steps; track step.title; let i = $index) {
+        <li appReveal [style.--reveal-delay.ms]="i * 90">
+          <span class="step-index">{{ (i + 1).toString().padStart(2, '0') }}</span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="data">
+  <div class="container data-grid">
+    <div class="data-copy" appReveal>
+      <p class="eyebrow">Un mismo catálogo</p>
+      <h2>Los datos ya existen: <em class="serif-italic">medidas, materiales y color</em>.</h2>
+      <p>
+        La app móvil consumirá la misma API de Mueblería Reyes. Nada se duplica:
+        cada mueble que ves aquí es el que podrás ver en 3D desde tu teléfono.
+      </p>
+      <a class="link-arrow" routerLink="/" fragment="coleccion">
+        Explorar la colección <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="data-list" appReveal style="--reveal-delay: 120ms">
+      @for (product of products(); track product.id) {
+        <article class="data-card">
+          <p class="data-category">{{ product.category_name }}</p>
+          <h3>{{ product.name }}</h3>
+          <p class="data-dims">{{ dimensions(product) }}</p>
+          <p class="data-meta">
+            @if (product.material) {
+              <span>{{ product.material }}</span>
+            }
+            @if (product.color) {
+              <span>{{ product.color }}</span>
+            }
+          </p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

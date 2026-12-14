@@ -1,0 +1,39 @@
+<section class="hero" id="inicio">
+  <div class="hero-grid container">
+    <div class="hero-copy">
+      <p class="eyebrow" appReveal>Mueblería · diseño de interiores</p>
+      <h1 appReveal style="--reveal-delay: 80ms">
+        Habitar despacio,<br />
+        <em class="serif-italic">vivir natural</em>.
+      </h1>
+      <p class="hero-lead" appReveal style="--reveal-delay: 160ms">
+        Salas, comedores, recámaras y oficinas pensadas como paisajes: maderas
+        cálidas, textiles honestos y formas que respiran.
+      </p>
+      <div class="hero-actions" appReveal style="--reveal-delay: 240ms">
+        <a class="btn btn-solid" href="#coleccion">Explorar colección</a>
+        <a class="btn btn-ghost" href="#historia">Nuestra historia</a>
+      </div>
+    </div>
+
+    <figure class="hero-figure" appReveal style="--reveal-delay: 120ms">
+      <div class="hero-arch">
+        <app-scene kind="interior" />
+      </div>
+      <figcaption>Línea orgánica · colección permanente</figcaption>
+    </figure>
+  </div>
+
+  <div class="hero-marquee" aria-hidden="true">
+    <div class="marquee-track">
+      @for (set of [0, 1]; track set) {
+        <div class="marquee-set">
+          @for (word of words; track word) {
+            <span>{{ word }}</span>
+            <i>·</i>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>

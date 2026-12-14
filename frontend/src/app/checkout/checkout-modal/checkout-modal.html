@@ -1,0 +1,161 @@
+@if (ui.checkoutOpen()) {
+  <div class="overlay" (click)="close()">
+    <div
+      class="checkout-shell"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="checkout-title"
+      (click)="$event.stopPropagation()"
+    >
+      <header class="checkout-header">
+        <div>
+          <p class="eyebrow">Finalizar compra · {{ step() === 'datos' ? 'Paso 1 de 3' : 'Paso 2 de 3' }}</p>
+          <h2 id="checkout-title">{{ step() === 'datos' ? 'Datos de envío' : 'Revisa tu pedido' }}</h2>
+        </div>
+        <button class="close" type="button" aria-label="Cerrar" (click)="close()">×</button>
+      </header>
+
+      @if (cart.isEmpty()) {
+        <div class="empty">
+          <p>Tu carrito está vacío.</p>
+          <button class="btn btn-ghost" type="button" (click)="close()">Volver al catálogo</button>
+        </div>
+      } @else {
+        <div class="checkout-body">
+          <div class="checkout-main">
+            @if (step() === 'datos') {
+              <form
+                class="checkout-form"
+                (submit)="continue($event, {
+                  fullName: nameInput.value,
+                  email: emailInput.value,
+                  phone: phoneInput.value,
+                  street: streetInput.value,
+                  city: cityInput.value,
+                  province: provinceInput.value,
+                  postalCode: postalInput.value,
+                  neighborhood: neighborhoodInput.value,
+                  notes: notesInput.value
+                })"
+              >
+                <h3>Contacto</h3>
+                <div class="fields">
+                  <label class="wide">
+                    <span>Nombre completo *</span>
+                    <input #nameInput type="text" autocomplete="name" placeholder="Ana García" />
+                  </label>
+                  <label>
+                    <span>Email *</span>
+                    <input #emailInput type="email" autocomplete="email" placeholder="tu@gmail.com" />
+                  </label>
+                  <label>
+                    <span>Celular *</span>
+                    <input #phoneInput type="tel" autocomplete="tel" placeholder="+593 99 123 4567" />
+                  </label>
+                </div>
+
+                <h3>Entrega</h3>
+                <div class="fields">
+                  <label class="wide">
+                    <span>Dirección (calle y número) *</span>
+                    <input #streetInput type="text" autocomplete="street-address" placeholder="Av. Amazonas N34-120" />
+                  </label>
+                  <label>
+                    <span>Ciudad *</span>
+                    <input #cityInput type="text" autocomplete="address-level2" placeholder="Quito" />
+                  </label>
+                  <label>
+                    <span>Provincia</span>
+                    <input #provinceInput type="text" autocomplete="address-level1" placeholder="Pichincha" />
+                  </label>
+                  <label>
+                    <span>Código postal</span>
+                    <input #postalInput type="text" autocomplete="postal-code" inputmode="numeric" placeholder="170150" />
+                  </label>
+                  <label>
+                    <span>Barrio / sector</span>
+                    <input #neighborhoodInput type="text" placeholder="La Carolina" />
+                  </label>
+                  <label class="wide">
+                    <span>Nota para la entrega</span>
+                    <textarea #notesInput rows="2" placeholder="Referencias, horario preferido…"></textarea>
+                  </label>
+                </div>
+
+                @if (error()) {
+                  <p class="error" role="alert">{{ error() }}</p>
+                }
+
+                <div class="form-actions">
+                  <button class="btn btn-ghost" type="button" (click)="close()">Seguir comprando</button>
+                  <button class="btn btn-solid" type="submit">Continuar</button>
+                </div>
+              </form>
+            } @else if (draft(); as data) {
+              <div class="review">
+                <div class="review-block">
+                  <div class="review-head">
+                    <h3>Contacto</h3>
+                    <button type="button" class="edit" (click)="edit()">Editar</button>
+                  </div>
+                  <p>{{ data.customer.full_name }}</p>
+                  <p class="muted">{{ data.customer.email }} · {{ data.customer.phone }}</p>
+                </div>
+
+                <div class="review-block">
+                  <div class="review-head">
+                    <h3>Dirección de entrega</h3>
+                    <button type="button" class="edit" (click)="edit()">Editar</button>
+                  </div>
+                  <p>{{ data.address.street }}</p>
+                  <p class="muted">
+                    {{ data.address.neighborhood ? data.address.neighborhood + ', ' : '' }}{{ data.address.city }}
+                    @if (data.address.state) { · {{ data.address.state }} }
+                    @if (data.address.postal_code) { · CP {{ data.address.postal_code }} }
+                  </p>
+                  @if (data.notes) {
+                    <p class="muted">Nota: {{ data.notes }}</p>
+                  }
+                </div>
+
+                <div class="payment-note">
+                  <p class="eyebrow">Siguiente paso</p>
+                  <p>Elegir el método de pago (tarjeta o transferencia) y generar tu factura.</p>
+                </div>
+
+                <div class="form-actions">
+                  <button class="btn btn-ghost" type="button" (click)="edit()">Volver</button>
+                  <button class="btn btn-solid" type="button" disabled title="Próximamente">
+                    Continuar al pago
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+
+          <aside class="checkout-summary" aria-label="Resumen de tu selección">
+            <h3>Tu selección</h3>
+
+            <ul>
+              @for (item of cart.items(); track item.product.id) {
+                <li>
+                  <div>
+                    <p class="summary-name">{{ item.product.name }}</p>
+                    <p class="summary-qty">{{ item.quantity }} × {{ item.product.price | usd }}</p>
+                  </div>
+                  <span class="summary-line">{{ item.quantity * item.product.price | usd }}</span>
+                </li>
+              }
+            </ul>
+
+            <div class="summary-total">
+              <span>Subtotal</span>
+              <strong>{{ cart.subtotal() | usd }}</strong>
+            </div>
+            <p class="summary-note">El costo de envío se coordina al confirmar el pedido.</p>
+          </aside>
+        </div>
+      }
+    </div>
+  </div>
+}

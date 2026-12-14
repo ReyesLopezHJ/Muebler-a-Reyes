@@ -1,0 +1,47 @@
+.story {
+  padding-block: var(--space-section);
+}
+
+.story-grid {
+  max-width: 62rem;
+}
+
+.story-copy h2 {
+  margin-top: 1rem;
+  font-size: var(--display-md);
+}
+
+.story-copy h2 em {
+  color: var(--color-nogal);
+}
+
+.story-lead {
+  margin-top: 1.6rem;
+  font-size: var(--text-lg);
+  color: var(--color-carbon);
+  max-width: 46ch;
+}
+
+.story-copy p:not(.eyebrow):not(.story-lead) {
+  margin-top: 1rem;
+  max-width: 52ch;
+  color: var(--color-carbon-suave);
+  font-size: var(--text-sm);
+}
+
+.material-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+
+.material-list li {
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-nogal);
+}

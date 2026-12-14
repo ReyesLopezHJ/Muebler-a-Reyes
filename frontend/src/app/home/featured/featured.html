@@ -1,0 +1,81 @@
+<section class="featured" id="coleccion">
+  <div class="container">
+    <header class="section-head" appReveal>
+      <p class="eyebrow">02 · Colección</p>
+      <h2>Piezas <em class="serif-italic">destacadas</em></h2>
+
+      <div class="featured-controls">
+        @if (filter(); as active) {
+          <span class="filter-chip">
+            {{ active.name }}
+            <button type="button" aria-label="Quitar filtro" (click)="clear.emit()">×</button>
+          </span>
+        }
+        <span class="carousel-nav">
+          <button type="button" aria-label="Ver piezas anteriores" (click)="scrollBy(-1)">←</button>
+          <button type="button" aria-label="Ver más piezas" (click)="scrollBy(1)">→</button>
+        </span>
+      </div>
+    </header>
+  </div>
+
+  <div class="carousel container" #track>
+    @if (loading()) {
+      @for (skeleton of skeletons; track skeleton) {
+        <div class="product-card skeleton" aria-hidden="true"></div>
+      }
+    } @else if (products().length === 0) {
+      <p class="empty">No hay piezas disponibles en este momento.</p>
+    } @else {
+      @for (product of products(); track product.id; let i = $index) {
+        <article class="product-card" [attr.data-tone]="toneFor(i)" appReveal [style.--reveal-delay.ms]="i * 60">
+          <div class="product-figure">
+            @if (photoFor(product); as photo) {
+              <img
+                class="product-photo"
+                [src]="photo"
+                [alt]="product.name"
+                loading="lazy"
+                (error)="onImageError(product.id)"
+              />
+            } @else {
+              <span class="product-art"><app-scene [kind]="sceneFor(product)" /></span>
+            }
+            <span class="product-sku">{{ product.sku }}</span>
+          </div>
+
+          <div class="product-info">
+            <p class="product-category">{{ product.category_name }}</p>
+            <h3>{{ product.name }}</h3>
+            <p class="product-meta">
+              @if (product.material) {
+                <span>{{ product.material }}</span>
+              }
+              @if (product.color) {
+                <span>{{ product.color }}</span>
+              }
+            </p>
+            <p class="product-price">
+              {{ product.price | usd }}
+              @if (product.compare_at_price) {
+                <s>{{ product.compare_at_price | usd }}</s>
+              }
+            </p>
+
+            <button
+              class="product-add"
+              type="button"
+              [disabled]="product.stock === 0"
+              (click)="addToCart(product)"
+            >
+              {{ product.stock === 0 ? 'Agotado' : 'Agregar al carrito' }}
+              @if (product.stock > 0) {
+                <span aria-hidden="true">+</span>
+              }
+            </button>
+          </div>
+        </article>
+      }
+    }
+  </div>
+</section>

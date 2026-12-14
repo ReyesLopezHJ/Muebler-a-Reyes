@@ -1,0 +1,27 @@
+<section class="categories" id="categorias">
+  <div class="container">
+    <header class="section-head" appReveal>
+      <p class="eyebrow">01 · Categorías</p>
+      <h2>Espacios que <em class="serif-italic">se habitan</em></h2>
+      <p class="section-note">Elige un ambiente para filtrar la colección.</p>
+    </header>
+
+    <div class="cat-grid">
+      @for (category of categories(); track category.slug; let i = $index) {
+        <a
+          class="cat-card"
+          href="#coleccion"
+          appReveal
+          [style.--reveal-delay.ms]="i * 80"
+          (click)="select(category)"
+        >
+          <span class="cat-index">{{ (i + 1).toString().padStart(2, '0') }}</span>
+          <span class="cat-figure"><app-scene [kind]="category.scene" /></span>
+          <span class="cat-name">{{ category.name }}</span>
+          <span class="cat-caption">{{ category.caption }}</span>
+          <span class="cat-count">{{ category.total }} {{ category.total === 1 ? 'pieza' : 'piezas' }}</span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
